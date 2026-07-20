@@ -90,9 +90,6 @@ export default function RuetixDynamicStore() {
   };
 
   const subtotal = cart.reduce((a, b) => a + b.price * b.qty, 0);
-  
-  // Dynamic promotional configuration
-  const cashoutCharge = logistics === "bKash/Nagad Merchant Pay" ? Math.ceil(subtotal / 1000) * 20 : 0;
   const totalAmount = subtotal; // Promotional adjustment: Cashout fee calculation is completely bypassed here!
 
   const handleTrackOrder = async (e) => {
@@ -216,21 +213,42 @@ export default function RuetixDynamicStore() {
 
   return (
     <div className="min-h-screen bg-[#0B132B] text-slate-100 antialiased pb-24 font-sans">
-      <header className="sticky top-0 z-40 bg-[#0B132B]/90 backdrop-blur-md border-b border-cyan-500/20 shadow-lg">
-        <div className="max-w-7xl mx-auto px-4 h-20 flex justify-between items-center">
-          <div className="flex gap-3 items-center cursor-pointer" onClick={() => setCurrentView("store")}>
-            <div className="text-3xl">🤖</div>
-            <div>
-              <h1 className="text-xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-indigo-400">Jontropati.shop</h1>
-              <p className="text-[10px] font-mono tracking-widest text-cyan-400/70">DYNAMIC CLOUD ECOSYSTEM</p>
+      {/* HIGHLY RESPONSIVE HEADER CONTAINER */}
+      <header className="sticky top-0 z-40 bg-[#0B132B]/95 backdrop-blur-md border-b border-cyan-500/20 shadow-lg">
+        <div className="max-w-7xl mx-auto px-4 py-3 md:py-0 md:h-20 flex flex-col md:flex-row justify-between items-center gap-4 md:gap-0">
+          
+          {/* LOGO & BRAND TEXT WRAPPER */}
+          <div className="flex gap-3 items-center cursor-pointer w-full md:w-auto justify-between md:justify-start" onClick={() => setCurrentView("store")}>
+            <div className="flex items-center gap-2.5">
+              {/* Responsive Logo Placement */}
+              <img 
+                src="/logo.png" 
+                alt="Logo" 
+                className="w-8 h-8 md:w-10 md:h-10 object-contain rounded-lg"
+                onError={(e) => { e.target.style.display = 'none'; }} // Falls back gracefully if image not found yet
+              />
+              <div>
+                <h1 className="text-lg md:text-xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-indigo-400">
+                  jontropati.shop
+                </h1>
+                <p className="text-[9px] md:text-[10px] font-mono tracking-widest text-cyan-400/70">DYNAMIC CLOUD ECOSYSTEM</p>
+              </div>
             </div>
+
+            {/* Mobile Cart Button inside Header Row */}
+            <button onClick={() => setShowCartDrawer(true)} className="relative p-2.5 rounded-xl bg-[#1C2541] border border-cyan-500/20 text-base md:hidden">
+              🛒 {cart.length > 0 && <span className="absolute -top-1.5 -right-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-cyan-400 text-slate-950">{cart.length}</span>}
+            </button>
           </div>
 
-          <div className="flex items-center gap-6">
-            <button onClick={() => setCurrentView("store")} className={`text-sm font-semibold transition-colors ${currentView === "store" ? "text-cyan-400" : "hover:text-cyan-400"}`}>Store Hub</button>
-            <button onClick={() => setCurrentView("about")} className={`text-sm font-semibold transition-colors ${currentView === "about" ? "text-cyan-400" : "hover:text-cyan-400"}`}>About Us</button>
-            <button onClick={() => setCurrentView("admin")} className={`text-sm font-semibold transition-colors ${currentView === "admin" ? "text-cyan-400" : "hover:text-cyan-400"}`}>⚙️ Admin Console</button>
-            <button onClick={() => setShowCartDrawer(true)} className="relative p-3 rounded-xl bg-[#1C2541] border border-cyan-500/20 text-lg">
+          {/* NAVIGATION LINKS */}
+          <div className="flex items-center justify-between md:justify-end gap-3 sm:gap-6 w-full md:w-auto border-t border-slate-800 pt-3 md:pt-0 md:border-t-0">
+            <button onClick={() => setCurrentView("store")} className={`text-xs md:text-sm font-semibold transition-colors ${currentView === "store" ? "text-cyan-400" : "hover:text-cyan-400"}`}>Store Hub</button>
+            <button onClick={() => setCurrentView("about")} className={`text-xs md:text-sm font-semibold transition-colors ${currentView === "about" ? "text-cyan-400" : "hover:text-cyan-400"}`}>About Us</button>
+            <button onClick={() => setCurrentView("admin")} className={`text-xs md:text-sm font-semibold transition-colors ${currentView === "admin" ? "text-cyan-400" : "hover:text-cyan-400"}`}>⚙️ Admin Console</button>
+            
+            {/* Desktop Cart Button */}
+            <button onClick={() => setShowCartDrawer(true)} className="relative p-3 rounded-xl bg-[#1C2541] border border-cyan-500/20 text-lg hidden md:block">
               🛒 {cart.length > 0 && <span className="absolute -top-1.5 -right-1.5 text-xs font-bold px-2 py-0.5 rounded-full bg-cyan-400 text-slate-950">{cart.length}</span>}
             </button>
           </div>
@@ -240,13 +258,13 @@ export default function RuetixDynamicStore() {
       {currentView !== "admin" && (
         <section className="bg-gradient-to-r from-slate-900 via-[#131C35] to-slate-900 border-b border-cyan-500/10 py-6">
           <div className="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
-            <div>
+            <div className="text-center md:text-left">
               <h4 className="font-bold text-cyan-400 text-sm">📡 Live Sheet Sync Tracker</h4>
               <p className="text-xs text-slate-400">Query your current order processing status instantly.</p>
             </div>
             <form onSubmit={handleTrackOrder} className="flex gap-2 w-full md:w-auto">
               <input type="tel" placeholder="Enter Phone Number" value={trackingPhone} onChange={(e) => setTrackingPhone(e.target.value)} className="bg-[#0B132B] border border-slate-700 rounded-lg px-4 py-2 text-sm text-white focus:outline-none focus:border-cyan-400 flex-1 md:w-64" />
-              <button type="submit" className="bg-cyan-500 hover:bg-cyan-400 text-slate-950 px-4 py-2 rounded-lg font-bold text-sm transition-all shadow-md">
+              <button type="submit" className="bg-cyan-500 hover:bg-cyan-400 text-slate-950 px-5 py-2 rounded-lg font-bold text-sm transition-all shadow-md shrink-0">
                 {trackingLoading ? "Scanning..." : "Track"}
               </button>
             </form>
@@ -262,7 +280,7 @@ export default function RuetixDynamicStore() {
                         <p className="text-xs text-slate-400 font-mono">Components Ordered: <span className="text-slate-200">{trackedStatus.details}</span></p>
                         <p className="text-xs text-slate-400 font-mono mt-1">Calculation: <span className="text-cyan-400">৳{trackedStatus.amount}</span></p>
                       </div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
                         <span className="text-xs font-mono text-slate-400">Current Order Status:</span>
                         <span className={`text-xs px-3 py-1 rounded-full font-bold uppercase ${["paid", "done"].includes(trackedStatus.orderStatus.toLowerCase()) ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 shadow-[0_0_15px_rgba(16,185,129,0.2)]" : "bg-cyan-500/10 text-cyan-400 border border-cyan-500/30"}`}>
                           ● {trackedStatus.orderStatus}
@@ -297,7 +315,7 @@ export default function RuetixDynamicStore() {
                         <div key={product.id} className={`bg-[#1C2541] border rounded-2xl p-4 flex flex-col hover:border-cyan-500/30 transition-all group ${isOut ? "border-red-500/20 opacity-60" : "border-slate-800"}`}>
                           <div className="relative aspect-video rounded-xl bg-slate-900 mb-4 overflow-hidden">
                             <img src={product.img} alt={product.name} className="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-300" />
-                            <span className={`absolute bottom-2 right-2 text-[10px] font-mono backdrop-blur px-2 py-0.5 rounded border ${isOut ? "bg-red-950/80 text-red-400 border-red-800" : "bg-slate-950/80 text-cyan-400 border-slate-700"}`}>
+                            <span className="absolute bottom-2 right-2 text-[10px] font-mono backdrop-blur px-2 py-0.5 rounded border bg-slate-950/80 text-cyan-400 border-slate-700">
                               {isOut ? "STOCK OUT" : `Stock Matrix: ${product.qtyLeft}`}
                             </span>
                           </div>
@@ -317,9 +335,9 @@ export default function RuetixDynamicStore() {
         )}
 
         {currentView === "about" && (
-          <div className="max-w-3xl mx-auto mt-16 text-center">
+          <div className="max-w-3xl mx-auto mt-16 text-center px-4">
             <div className="text-5xl mb-4">🥇</div>
-            <h2 className="text-3xl font-black text-white">World Robot Olympiad BD Gold Medalists</h2>
+            <h2 className="text-2xl md:text-3xl font-black text-white">World Robot Olympiad BD Gold Medalists</h2>
             <p className="text-slate-400 mt-4 leading-relaxed font-mono text-sm">
               We are engineering students from RUET. We understand the exact constraints of hardware precision. Every module available here is personally calibrated, selected, and approved for professional engineering workflows.
             </p>
@@ -327,7 +345,7 @@ export default function RuetixDynamicStore() {
         )}
 
         {currentView === "admin" && (
-          <div className="max-w-4xl mx-auto mt-6 bg-[#131C35] border border-slate-800 rounded-2xl p-6 shadow-2xl">
+          <div className="max-w-4xl mx-auto mt-6 bg-[#131C35] border border-slate-800 rounded-2xl p-4 md:p-6 shadow-2xl">
             {!isAdminAuthenticated ? (
               <div className="max-w-md mx-auto py-12 text-center space-y-4">
                 <h3 className="text-lg font-black tracking-wide text-white">Security Gateway Authorization</h3>
@@ -339,12 +357,12 @@ export default function RuetixDynamicStore() {
               </div>
             ) : (
               <div className="space-y-12">
-                <div className="flex justify-between items-center border-b border-slate-800 pb-4">
+                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-slate-800 pb-4 gap-3">
                   <div>
                     <h2 className="text-xl font-black text-white">⚙️ Master Terminal Control Array</h2>
                     <p className="text-xs text-slate-400 font-mono">Real-time spreadsheet synchronization dashboard.</p>
                   </div>
-                  <button onClick={() => { setIsAdminAuthenticated(false); setAdminPasscode(""); }} className="text-xs px-3 py-1.5 border border-red-500/30 text-red-400 rounded-lg hover:bg-red-500/10">Lock Terminal</button>
+                  <button onClick={() => { setIsAdminAuthenticated(false); setAdminPasscode(""); }} className="text-xs px-3 py-1.5 border border-red-500/30 text-red-400 rounded-lg hover:bg-red-500/10 w-full sm:w-auto">Lock Terminal</button>
                 </div>
 
                 <section>
@@ -352,7 +370,7 @@ export default function RuetixDynamicStore() {
                   <form onSubmit={handleAddProduct} className="grid grid-cols-1 md:grid-cols-3 gap-4 bg-[#1C2541] p-4 rounded-xl border border-slate-800">
                     <input required type="text" placeholder="Unique ID (e.g. robot_arm)" value={newProdId} onChange={(e) => setNewProdId(e.target.value)} className="bg-[#0B132B] border border-slate-700 rounded-lg p-2.5 text-xs text-white" />
                     <input required type="text" placeholder="Product Visible Name" value={newProdName} onChange={(e) => setNewProdName(e.target.value)} className="bg-[#0B132B] border border-slate-700 rounded-lg p-2.5 text-xs text-white" />
-                    <select value={newProdCat} onChange={(e) => setNewProdCat(e.target.value)} className="bg-[#0B132B] border border-slate-700 rounded-lg p-2.5 text-xs text-white">
+                    <select value={newProdCat} onChange={(e) => setNewProdCat(e.target.value)} className="bg-[#0B132B] border border-slate-700 rounded-lg p-2.5 text-xs text-white w-full">
                       <option value="Processing Units">Processing Units</option>
                       <option value="Sensors & Modules">Sensors & Modules</option>
                       <option value="Actuators & Motion">Actuators & Motion</option>
@@ -370,7 +388,7 @@ export default function RuetixDynamicStore() {
                 <section>
                   <h4 className="text-sm font-bold text-cyan-400 uppercase tracking-wider mb-4">📦 Dynamic Stock Registry Realignment</h4>
                   <div className="bg-[#1C2541] rounded-xl border border-slate-800 overflow-hidden overflow-x-auto">
-                    <table className="w-full text-left border-collapse text-xs font-mono">
+                    <table className="w-full text-left border-collapse text-xs font-mono whitespace-nowrap">
                       <thead>
                         <tr className="bg-[#0B132B] border-b border-slate-800 text-slate-400">
                           <th className="p-3">ID Code</th>
@@ -409,17 +427,17 @@ export default function RuetixDynamicStore() {
             <motion.div className="fixed right-0 top-0 bottom-0 w-full sm:w-[440px] bg-[#131C35] border-l border-slate-800 z-[60] p-6 flex flex-col" initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }} transition={{ type: "spring", damping: 25 }}>
               <div className="flex justify-between items-center mb-6">
                 <h3 className="text-lg font-black text-white">System Cart Buffer</h3>
-                <button onClick={() => setShowCartDrawer(false)} className="text-slate-400 hover:text-white">✕</button>
+                <button onClick={() => setShowCartDrawer(false)} className="text-slate-400 hover:text-white text-lg">✕</button>
               </div>
               <div className="flex-1 overflow-y-auto space-y-4 pr-1">
                 {cart.length === 0 && <p className="text-slate-500 font-mono text-xs text-center mt-20">Cart registry is currently null.</p>}
                 {cart.map((item) => (
-                  <div key={item.id} className="bg-[#1C2541] p-4 rounded-xl border border-slate-800 flex justify-between items-center">
-                    <div>
-                      <div className="font-bold text-sm text-slate-200">{item.name}</div>
+                  <div key={item.id} className="bg-[#1C2541] p-4 rounded-xl border border-slate-800 flex justify-between items-center gap-2">
+                    <div className="min-w-0 flex-1">
+                      <div className="font-bold text-sm text-slate-200 truncate">{item.name}</div>
                       <div className="text-xs text-cyan-400 font-mono mt-1">৳{item.price}</div>
                     </div>
-                    <div className="flex items-center gap-2 bg-[#0B132B] p-1 rounded-lg border border-slate-800">
+                    <div className="flex items-center gap-2 bg-[#0B132B] p-1 rounded-lg border border-slate-800 shrink-0">
                       <button className="w-6 h-6 text-slate-400 hover:text-white" onClick={() => changeQty(item.id, -1)}>−</button>
                       <span className="font-mono text-xs text-white px-1">{item.qty}</span>
                       <button className="w-6 h-6 text-slate-400 hover:text-white" onClick={() => changeQty(item.id, 1)}>+</button>
@@ -441,7 +459,7 @@ export default function RuetixDynamicStore() {
       <AnimatePresence>
         {showCheckout && (
           <motion.div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-[70] flex items-center justify-center p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setShowCheckout(false)}>
-            <motion.div className="bg-[#1C2541] border border-slate-800 w-full max-w-md rounded-2xl p-6 max-h-[90vh] overflow-y-auto" initial={{ scale: 0.95 }} animate={{ scale: 1 }} exit={{ scale: 0.95 }} onClick={(e) => e.stopPropagation()}>
+            <motion.div className="bg-[#1C2541] border border-slate-800 w-full max-w-md rounded-2xl p-5 md:p-6 max-h-[90vh] overflow-y-auto" initial={{ scale: 0.95 }} animate={{ scale: 1 }} exit={{ scale: 0.95 }} onClick={(e) => e.stopPropagation()}>
               <h3 className="text-xl font-black text-white mb-6">Initialize Checkout Terminal</h3>
               <form onSubmit={handlePlaceOrder} className="space-y-4">
                 <div>
@@ -468,7 +486,7 @@ export default function RuetixDynamicStore() {
                 {logistics === "bKash/Nagad Merchant Pay" && (
                   <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} className="bg-[#0B132B] border border-cyan-500/20 rounded-xl p-4 space-y-3">
                     <div className="text-xs text-slate-300 leading-relaxed font-mono">
-                      ⚠️ <span className="text-cyan-400 font-bold">Payment Protocol:</span> Execute <span className="text-white font-bold">Send Money</span> to <span className="text-cyan-400 font-bold">017########</span>. <span className="text-emerald-400 font-black">PROMO ACTIVE:</span> Do not add extra cashout fees!
+                      ⚠️ <span className="text-cyan-400 font-bold">Payment Protocol:</span> Execute <span className="text-white font-bold">Send Money</span> to your configured merchant endpoint. <span className="text-emerald-400 font-black">PROMO ACTIVE:</span> Do not add extra cashout fees!
                     </div>
                     <div>
                       <label className="text-[10px] font-bold text-slate-400 tracking-wider uppercase">Transaction ID (TxnID)</label>
@@ -477,15 +495,8 @@ export default function RuetixDynamicStore() {
                   </motion.div>
                 )}
 
-                {/* The Fee Display Adjustment */}
                 <div className="bg-[#0B132B] p-4 rounded-xl border border-slate-800 space-y-2 text-xs font-mono">
                   <div className="flex justify-between text-slate-400"><span>Components Net</span><span>৳{subtotal}</span></div>
-                  {logistics === "bKash/Nagad Merchant Pay" && (
-                    <>
-                      <div className="flex justify-between text-slate-500 line-through opacity-40"><span>MFS Cashout Bill (+৳ 20/1K)</span><span>৳{cashoutCharge}</span></div>
-                      <div className="text-emerald-400 font-black text-right text-[11px] tracking-wide animate-pulse">🎉 --no cashout fee ! 🎁</div>
-                    </>
-                  )}
                   <div className="flex justify-between text-sm font-bold border-t border-slate-800 pt-2 text-white"><span>Aggregate Total</span><span className="text-cyan-400">৳{totalAmount}</span></div>
                 </div>
 
@@ -501,11 +512,11 @@ export default function RuetixDynamicStore() {
 
       <AnimatePresence>
         {thankYouVisible && (
-          <motion.div className="fixed bottom-8 left-1/2 -translate-x-1/2 bg-[#1C2541] border border-cyan-400 p-5 rounded-2xl shadow-2xl flex items-center gap-4 z-[100]" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 40 }}>
-            <span className="text-3xl">📡</span>
+          <motion.div className="fixed bottom-8 left-1/2 -translate-x-1/2 bg-[#1C2541] border border-cyan-400 p-5 rounded-2xl shadow-2xl flex items-center gap-4 z-[100] w-[90%] max-w-sm" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 40 }}>
+            <span className="text-3xl shrink-0">📡</span>
             <div>
               <div className="font-bold text-white text-sm">Data Matrix Synchronized</div>
-              <p className="text-xs text-slate-400 mt-0.5">Order logged as <span className="text-cyan-400 font-bold">"Received"</span>. Stock bounds updated. WhatsApp synchronization routing setup active.</p>
+              <p className="text-xs text-slate-400 mt-0.5">Order logged as <span className="text-cyan-400 font-bold">"Received"</span>. Stock bounds updated.</p>
             </div>
           </motion.div>
         )}
