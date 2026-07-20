@@ -221,7 +221,7 @@ export default function RuetixDynamicStore() {
           <div className="flex gap-3 items-center cursor-pointer" onClick={() => setCurrentView("store")}>
             <div className="text-3xl">🤖</div>
             <div>
-              <h1 className="text-xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-indigo-400">Jontropati.store</h1>
+              <h1 className="text-xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-indigo-400">Jontropati.shop</h1>
               <p className="text-[10px] font-mono tracking-widest text-cyan-400/70">DYNAMIC CLOUD ECOSYSTEM</p>
             </div>
           </div>
