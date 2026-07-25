@@ -259,7 +259,7 @@ export default function RuetixDynamicStore() {
         <section className="bg-gradient-to-r from-slate-900 via-[#131C35] to-slate-900 border-b border-cyan-500/10 py-6">
           <div className="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
             <div className="text-center md:text-left">
-              <h4 className="font-bold text-cyan-400 text-sm">📡 Live Sheet Sync Tracker</h4>
+              <h4 className="font-bold text-cyan-400 text-sm"> Live Sheet Sync Tracker</h4>
               <p className="text-xs text-slate-400">Query your current order processing status instantly.</p>
             </div>
             <form onSubmit={handleTrackOrder} className="flex gap-2 w-full md:w-auto">
@@ -366,7 +366,7 @@ export default function RuetixDynamicStore() {
                 </div>
 
                 <section>
-                  <h4 className="text-sm font-bold text-cyan-400 uppercase tracking-wider mb-4">🛠️ Forge New Catalog Entity</h4>
+                  <h4 className="text-sm font-bold text-cyan-400 uppercase tracking-wider mb-4"> Forge New Catalog Entity</h4>
                   <form onSubmit={handleAddProduct} className="grid grid-cols-1 md:grid-cols-3 gap-4 bg-[#1C2541] p-4 rounded-xl border border-slate-800">
                     <input required type="text" placeholder="Unique ID (e.g. robot_arm)" value={newProdId} onChange={(e) => setNewProdId(e.target.value)} className="bg-[#0B132B] border border-slate-700 rounded-lg p-2.5 text-xs text-white" />
                     <input required type="text" placeholder="Product Visible Name" value={newProdName} onChange={(e) => setNewProdName(e.target.value)} className="bg-[#0B132B] border border-slate-700 rounded-lg p-2.5 text-xs text-white" />
@@ -386,7 +386,7 @@ export default function RuetixDynamicStore() {
                 </section>
 
                 <section>
-                  <h4 className="text-sm font-bold text-cyan-400 uppercase tracking-wider mb-4">📦 Dynamic Stock Registry Realignment</h4>
+                  <h4 className="text-sm font-bold text-cyan-400 uppercase tracking-wider mb-4"> Dynamic Stock Registry Realignment</h4>
                   <div className="bg-[#1C2541] rounded-xl border border-slate-800 overflow-hidden overflow-x-auto">
                     <table className="w-full text-left border-collapse text-xs font-mono whitespace-nowrap">
                       <thead>
@@ -486,7 +486,7 @@ export default function RuetixDynamicStore() {
                 {logistics === "bKash/Nagad Merchant Pay" && (
                   <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} className="bg-[#0B132B] border border-cyan-500/20 rounded-xl p-4 space-y-3">
                     <div className="text-xs text-slate-300 leading-relaxed font-mono">
-                      ⚠️ <span className="text-cyan-400 font-bold">Payment Protocol:</span> Execute <span className="text-white font-bold">Send Money</span> to your configured merchant endpoint. <span className="text-emerald-400 font-black">PROMO ACTIVE:</span> Do not add extra cashout fees!
+                      ⚠️ <span className="text-cyan-400 font-bold">Payment Protocol:</span> Execute <span className="text-white font-bold">Send Money</span> to your configured merchant endpoint +8801648246637 <span className="text-emerald-400 font-black">PROMO ACTIVE:</span> Do not add extra cashout fees!
                     </div>
                     <div>
                       <label className="text-[10px] font-bold text-slate-400 tracking-wider uppercase">Transaction ID (TxnID)</label>
